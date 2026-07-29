@@ -1,5 +1,6 @@
 #include "nnue.h"
 #include <algorithm>
+// ReSharper disable once CppUnusedIncludeDirective
 #include <cstddef>
 // ReSharper disable once CppUnusedIncludeDirective
 #include <cstring>

@@ -1,4 +1,5 @@
 #pragma once
+// ReSharper disable once CppUnusedIncludeDirective
 #include <cstddef>
 
 extern const unsigned char g_default_net[];

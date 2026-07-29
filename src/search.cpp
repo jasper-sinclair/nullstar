@@ -67,13 +67,6 @@ u16 search::best_move(
   int score = 0;
   int completed_score = 0;
   bool completed_iteration = false;
-  u16 previous_best_move = u16();
-  int previous_iteration_score = 0;
-  int last_best_move_depth = 1;
-  int time_scale = 1000;
-  std::array<int,4> iteration_scores {};
-  int iteration_score_count = 0;
-  int iteration_score_index = 0;
 
   for (int i = 0; i < max_ply + continuation_ply; ++i){
     td.stack[i].ply = i - continuation_ply;
@@ -105,6 +98,14 @@ u16 search::best_move(
     completed_score = score;
     completed_iteration = true;
   } else{
+    u16 previous_best_move = u16();
+    int previous_iteration_score = 0;
+    int last_best_move_depth = 1;
+    int time_scale = 1000;
+    std::array<int,4> iteration_scores {};
+    int iteration_score_count = 0;
+    int iteration_score_index = 0;
+
     while (td.root_depth < max_depth){
       if (time.use_depth_limit &&
         td.root_depth > time.depth_limit)

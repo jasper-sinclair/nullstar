@@ -28,12 +28,14 @@ was preserved unchanged at:
 - Construct the dynamically allocated UCI option map on first use.
 - Replace the dynamic option-order vector with a constant array.
 - Widen the NNUE accumulator element count before multiplication.
-- Retain required `<cstring>` headers and suppress only the incorrect
-  ReSharper unused-include diagnostics.
+- Retain required `<cstring>` and `<cstddef>` headers and suppress only the
+  incorrect ReSharper unused-include diagnostics.
 - Document the intentional non-owning `history` reference in `move_sort`.
 - Value-initialize the board-state accumulator.
 - Remove the unused `search.cpp` assertion header.
 - Keep `net.h` self-contained with `<cstddef>` and `std::size_t`.
+- Limit root time-feedback state variables to the iterative-deepening branch
+  where they are used.
 
 ## Verification
 
@@ -58,8 +60,8 @@ Compiler and engine checks:
 Verified development binary hashes:
 
 - MSVC non-PGO:
-  `9E2ED08AD4F546CE28857F0D17F410ECF8DC61BFB047CEC4285817977E3859DD`
+  `7BA25FE49A8EE6D95B054C60382532CB65D934EEAB1F7F95FDD7D23755084959`
 - MinGW native non-PGO:
-  `56C609FBFBB80F7A482396901333384E8BF28A80B3D84E805E1B8D7B5AA22439`
+  `420E8E671015F55AE67DDEB331E393563C9A17D3263FBA6256AD46A4409820E7`
 - MinGW AVX2 non-PGO:
-  `45992DD8B65947726BA564ADA64610C953B56F354706A1DD0396B401C9B26F6C`
+  `9B616C7EC470CDE8F6FE469B5421EB46FD8F4A19EF7CB79356885B50D3760AA9`
