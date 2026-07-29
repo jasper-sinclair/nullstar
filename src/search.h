@@ -8,6 +8,7 @@
 constexpr int min_display_time = 5000;
 constexpr int max_threads = 256;
 inline constexpr int continuation_ply = 6;
+inline constexpr u64 time_check_interval = 1024;
 
 enum search_type : u8{
   non_pv, node_pv, root
@@ -34,6 +35,7 @@ struct thread_data{
   thread_data() : root_depth(0), stack {}, id(0), node_count(0){}
   thread_id id;
   u64 node_count;
+  u64 next_time_check = time_check_interval;
 };
 
 struct search{

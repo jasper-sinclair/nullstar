@@ -6,7 +6,7 @@
 #include "search.h"
 
 constexpr auto engine_name = "Nullstar";
-constexpr auto engine_version = "027-S01-TM";
+constexpr auto engine_version = "027-S01B-TM-SAFE";
 constexpr auto engine_author = "Jasper Sinclair";
 
 enum class option_type : uint8_t{

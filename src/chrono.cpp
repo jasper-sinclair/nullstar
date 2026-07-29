@@ -42,18 +42,23 @@ void chrono::init_time(
     constexpr time_point overhead = 30;
     const time_point available =
       std::max(SCTP(1),match_time_limit - overhead);
+    const time_point safe_available =
+      std::max(SCTP(1),3 * available / 4);
     const time_point increment = inc[side_to_move];
 
     // The soft limit is checked only after a completed iteration. The hard
-    // limit is an emergency bound checked from inside the search.
+    // limit is an emergency bound checked from inside the search. Keep an
+    // additional fraction of the remaining clock in reserve so that thread
+    // scheduling and GUI latency cannot turn a low-clock search into a loss
+    // on time.
     soft_time_limit = std::clamp(
       match_time_limit / 20 + 3 * increment / 4,
       SCTP(1),
-      available);
+      safe_available);
     hard_time_limit = std::clamp(
       4 * soft_time_limit,
       soft_time_limit,
-      available);
+      safe_available);
   }
 }
 

@@ -20,6 +20,7 @@ u16 search::best_move(
     for (const auto& td : thread_info){
       td->pv.clear();
       td->node_count = 0;
+      td->next_time_check = time_check_interval;
       td->root_depth = 1;
     }
 
@@ -180,12 +181,18 @@ template <search_type st, bool skip_hash_move> int search::alpha_beta(
   search_stack* ss){
   constexpr bool root_node = st == root;
   constexpr bool pv_node = st != non_pv;
-  if (const bool main_thread = td.id == 0; main_thread && depth >= 5) time.update(node_count());
   if (time.stop.load(std::memory_order_relaxed)) return stop_score;
   if (!root_node && pos.is_draw())
     return draw_score;
   if (depth <= 0) return quiescence<pv_node ? node_pv : non_pv>(pos,alpha,beta,td,ss);
   ++td.node_count;
+  if (const bool main_thread = td.id == 0;
+    main_thread &&
+    (time.use_node_limit || td.node_count >= td.next_time_check)){
+    td.next_time_check = td.node_count + time_check_interval;
+    time.update(node_count());
+    if (time.stop.load(std::memory_order_relaxed)) return stop_score;
+  }
   if (!root_node){
     alpha = SCI(
       std::max(-mate_score + ss->ply,alpha));
@@ -389,6 +396,12 @@ template <search_type st> int search::quiescence(
   search_stack* ss){
   constexpr bool pv_node = st == node_pv;
   ++td.node_count;
+  if (const bool main_thread = td.id == 0;
+    main_thread &&
+    (time.use_node_limit || td.node_count >= td.next_time_check)){
+    td.next_time_check = td.node_count + time_check_interval;
+    time.update(node_count());
+  }
   if (time.stop.load(std::memory_order_relaxed)) return stop_score;
   if (pos.is_draw()) return draw_score;
   if (ss->ply >= max_ply) return pos.is_in_check() ? draw_score : nnue::evaluate(pos);
