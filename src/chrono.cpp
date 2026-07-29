@@ -12,8 +12,9 @@ void chrono::reset(){
   depth_limit = 0;
   begin = 0;
   match_time_limit = 0;
+  soft_time_limit = 0;
+  hard_time_limit = 0;
   move_time_limit = 0;
-  time_to_use = 0;
   time[white] = time[black] = 0;
   inc[white] = inc[black] = 0;
   node_limit = 0;
@@ -39,23 +40,32 @@ void chrono::init_time(
   if (match_time_limit){
     use_match_limit = true;
     constexpr time_point overhead = 30;
-    time_to_use = match_time_limit / 20 + inc[side_to_move];
-    if (match_time_limit < 2000){
-      time_to_use = std::max(time_to_use,SCTP(100));
-    } else{
-      time_to_use = std::max(time_to_use,SCTP(500));
-    }
-    time_to_use -= overhead;
-  } else{
-    time_to_use = std::numeric_limits<int64_t>::max();
+    const time_point available =
+      std::max(SCTP(1),match_time_limit - overhead);
+    const time_point increment = inc[side_to_move];
+
+    // The soft limit is checked only after a completed iteration. The hard
+    // limit is an emergency bound checked from inside the search.
+    soft_time_limit = std::clamp(
+      match_time_limit / 20 + 3 * increment / 4,
+      SCTP(1),
+      available);
+    hard_time_limit = std::clamp(
+      4 * soft_time_limit,
+      soft_time_limit,
+      available);
   }
+}
+
+bool chrono::soft_limit_reached() const{
+  return use_match_limit && elapsed() >= soft_time_limit;
 }
 
 void chrono::update(
   const u64 node_cnt){
-  if ((use_match_limit && elapsed() > time_to_use) ||
+  if ((use_match_limit && elapsed() >= hard_time_limit) ||
     (use_node_limit && node_cnt > node_limit) ||
-    (use_move_limit && elapsed() > move_time_limit)){
+    (use_move_limit && elapsed() >= move_time_limit)){
     stop.store(true,std::memory_order_relaxed);
   }
 }

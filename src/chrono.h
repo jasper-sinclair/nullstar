@@ -12,11 +12,13 @@ struct chrono{
   i32 depth_limit = 0;
   time_point begin = 0;
   time_point match_time_limit = 0;
+  time_point soft_time_limit = 0;
+  time_point hard_time_limit = 0;
   time_point move_time_limit = 0;
-  time_point time_to_use = 0;
   time_point time[n_colors] {};
   time_point inc[n_colors] {};
   [[nodiscard]] time_point elapsed() const;
+  [[nodiscard]] bool soft_limit_reached() const;
   static time_point now();
   u64 node_limit = 0;
   void reset();

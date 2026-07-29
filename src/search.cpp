@@ -33,6 +33,8 @@ u16 search::best_move(
   int alpha;
   int beta;
   int score = 0;
+  int completed_score = 0;
+  bool completed_iteration = false;
 
   for (int i = 0; i < max_ply + continuation_ply; ++i){
     td.stack[i].ply = i - continuation_ply;
@@ -60,6 +62,8 @@ u16 search::best_move(
     td.pv.clear();
     for (int i = 0; i < ss->pv_size; ++i)
       td.pv.push_back(ss->pv[i]);
+    completed_score = score;
+    completed_iteration = true;
   } else{
     while (td.root_depth < max_depth){
       if (time.use_depth_limit &&
@@ -108,11 +112,16 @@ u16 search::best_move(
       td.pv.clear();
       for (int i = 0; i < ss->pv_size; ++i)
         td.pv.push_back(ss->pv[i]);
+      completed_score = score;
+      completed_iteration = true;
 
       if (main_thread && uci::verbose)
         SO << info(td,td.root_depth,score) << SE;
 
       ++td.root_depth;
+
+      if (main_thread && time.soft_limit_reached())
+        break;
     }
   }
 
@@ -147,7 +156,8 @@ u16 search::best_move(
       }
     }
 
-    last_score = score;
+    if (completed_iteration)
+      last_score = completed_score;
     return best;
   }
 
