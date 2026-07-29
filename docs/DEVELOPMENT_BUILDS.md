@@ -16,6 +16,7 @@ BUILD_INFO.json records the currently prepared source tree.
 | 025 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | 3048 Elo; 10000 games; 75.64% | Evaluate direct and discovered checks using complete post-move occupancy. |
 | 026 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | 3056 Elo; 10000 games; 76.22%; strong pool: 3022 Elo; 10240 games; 49.5% | Pack transposition-table entries into fully guarded 16-byte atomic slots. |
 | 027 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | strong pool: 3081 Elo; 10240 games; 57.08% | Align quantized NNUE inference with the trainer and add export-parity regression checks. |
+| 030 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | - | Add safe soft/hard time management with a low-clock reserve and periodic deadline checks. |
 
 ## Preparing the next build
 
@@ -23,10 +24,9 @@ From the repository root, run:
 
 ```powershell
 .\scripts\prepare_dev_build.ps1 `
-  -NetworkFile "C:\path\to\network_candidate.bin" `
-  -NetworkId "stm-next-candidate" `
-  -Summary "Next STM network candidate" `
-  -ValidationLoss 0.400000
+  -NetworkFile "C:\path\to\network_stm_base_epoch_20.bin" `
+  -Summary "Epoch 20 STM candidate" `
+  -ValidationLoss 0.415064
 ```
 
 The script chooses the next consecutive build number, validates and embeds
