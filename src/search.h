@@ -24,18 +24,33 @@ struct search_stack{
   u16 pv[max_depth];
 };
 
+struct root_move_effort{
+  u16 move;
+  u64 nodes;
+};
+
 struct thread_data{
   explicit thread_data(
-    const thread_id id) : root_depth(0), stack {}, id(id), node_count(0){}
+    const thread_id id) : root_depth(0), stack {},
+    root_efforts {}, root_effort_count(0), id(id), node_count(0){}
 
   history histories;
   i32 root_depth;
   search_stack stack[max_ply + continuation_ply];
   std::vector<u16> pv;
-  thread_data() : root_depth(0), stack {}, id(0), node_count(0){}
+  root_move_effort root_efforts[max_moves];
+  int root_effort_count;
+  thread_data() : root_depth(0), stack {},
+    root_efforts {}, root_effort_count(0), id(0), node_count(0){}
   thread_id id;
   u64 node_count;
   u64 next_time_check = time_check_interval;
+  void add_root_effort(
+    u16 move,
+    u64 nodes);
+  void clear_root_effort();
+  [[nodiscard]] i32 root_effort_permille(
+    u16 move) const;
 };
 
 struct search{

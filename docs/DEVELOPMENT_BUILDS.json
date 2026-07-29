@@ -343,6 +343,46 @@
                                                 "sha256":  "E323DC98EE0C33F41C324279CB6D4AE58146BF0BC8DD1AE2D6A3ED57B6DF541C"
                                             },
                        "test":  null
+                   },
+                   {
+                       "build":  "031",
+                       "uci_name":  "Nullstar 031",
+                       "reported_uci_version":  "031",
+                       "public_release_base":  "003",
+                       "parent_build":  "030",
+                       "change_type":  "source",
+                       "playing_equivalent_to":  null,
+                       "summary":  "Adapt the soft time limit using root-move effort, best-move stability, and score trend.",
+                       "prepared_at":  "2026-07-29T17:41:23.6699013+02:00",
+                       "network":  {
+                                       "id":  "stm-base-epoch-29",
+                                       "training_run":  "stm-base",
+                                       "source_file":  "network_stm_base_epoch_29.bin",
+                                       "epoch":  29,
+                                       "validation_loss":  0.41394,
+                                       "bytes":  394754,
+                                       "sha256":  "9711CF740BA0C564B62FB41C93CDD0DD9E41FD2960DDC54E8D627C5339A55FCD"
+                                   },
+                       "embedded_net_cpp":  {
+                                                "bytes":  2492329,
+                                                "sha256":  "E323DC98EE0C33F41C324279CB6D4AE58146BF0BC8DD1AE2D6A3ED57B6DF541C"
+                                            },
+                       "test":  {
+                                    "type":  "head_to_head",
+                                    "opponent":  "Nullstar 030",
+                                    "time_control":  "1.0+0.1",
+                                    "games":  3072,
+                                    "wins":  983,
+                                    "draws":  1319,
+                                    "losses":  770,
+                                    "score_percent":  53.47,
+                                    "ordo_difference":  24.4,
+                                    "ordo_error":  4.5,
+                                    "cfs_percent":  100.0,
+                                    "time_forfeits":  0,
+                                    "rules_infractions":  0,
+                                    "pgn_sha256":  "9C520D09F6FF3CED81965F5A75D0D15D293D4171EAC45E2E613AC690A3075338"
+                                }
                    }
                ]
 }

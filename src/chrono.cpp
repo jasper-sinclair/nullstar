@@ -62,8 +62,45 @@ void chrono::init_time(
   }
 }
 
-bool chrono::soft_limit_reached() const{
-  return use_match_limit && elapsed() >= soft_time_limit;
+time_point chrono::adaptive_soft_limit(
+  const i32 scale) const{
+  const i32 safe_scale = std::clamp(scale,SCI32(500),SCI32(2000));
+  return std::clamp(
+    soft_time_limit * safe_scale / 1000,
+    SCTP(1),
+    hard_time_limit);
+}
+
+i32 chrono::root_time_scale(
+  const i32 stable_depths,
+  const i32 score_drop,
+  const i32 average_drop,
+  const i32 effort_permille){
+  // Unstable moves, falling scores, and diffuse root effort justify more
+  // time. A stable move with concentrated effort justifies less. The scale
+  // is deliberately bounded well inside the unchanged hard deadline.
+  const i32 stability_adjustment = std::clamp(
+    SCI32(160 - 45 * stable_depths),
+    SCI32(-160),
+    SCI32(160));
+  const i32 score_adjustment = std::clamp(
+    SCI32(3 * score_drop + average_drop),
+    SCI32(-180),
+    SCI32(360));
+  const i32 effort_adjustment = std::clamp(
+    SCI32((600 - effort_permille) / 2),
+    SCI32(-160),
+    SCI32(160));
+  return std::clamp(
+    SCI32(1000 + stability_adjustment +
+      score_adjustment + effort_adjustment),
+    SCI32(600),
+    SCI32(1600));
+}
+
+bool chrono::soft_limit_reached(
+  const i32 scale) const{
+  return use_match_limit && elapsed() >= adaptive_soft_limit(scale);
 }
 
 void chrono::update(

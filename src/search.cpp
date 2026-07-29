@@ -12,6 +12,37 @@ i32 search::forward_pruning_table[max_depth][max_moves];
 i32 search::log_reduction_table[max_depth][max_moves];
 i32 search::move_count_pruning_table[max_depth];
 
+void thread_data::add_root_effort(
+  const u16 move,
+  const u64 nodes){
+  for (int i = 0; i < root_effort_count; ++i){
+    if (root_efforts[i].move == move){
+      root_efforts[i].nodes += nodes;
+      return;
+    }
+  }
+  if (root_effort_count < max_moves)
+    root_efforts[root_effort_count++] = {move,nodes};
+}
+
+void thread_data::clear_root_effort(){
+  root_effort_count = 0;
+}
+
+i32 thread_data::root_effort_permille(
+  const u16 move) const{
+  u64 move_nodes = 0;
+  u64 total_nodes = 0;
+  for (int i = 0; i < root_effort_count; ++i){
+    total_nodes += root_efforts[i].nodes;
+    if (root_efforts[i].move == move)
+      move_nodes = root_efforts[i].nodes;
+  }
+  return total_nodes
+    ? SCI32(std::min(SCU64(1000),1000 * move_nodes / total_nodes))
+    : 1000;
+}
+
 template <bool main_thread>
 u16 search::best_move(
   board& pos,
@@ -22,6 +53,7 @@ u16 search::best_move(
       td->node_count = 0;
       td->next_time_check = time_check_interval;
       td->root_depth = 1;
+      td->clear_root_effort();
     }
 
     for (thread_id i = 1; i < num_threads; ++i)
@@ -36,6 +68,13 @@ u16 search::best_move(
   int score = 0;
   int completed_score = 0;
   bool completed_iteration = false;
+  u16 previous_best_move = u16();
+  int previous_iteration_score = 0;
+  int last_best_move_depth = 1;
+  int time_scale = 1000;
+  std::array<int,4> iteration_scores {};
+  int iteration_score_count = 0;
+  int iteration_score_index = 0;
 
   for (int i = 0; i < max_ply + continuation_ply; ++i){
     td.stack[i].ply = i - continuation_ply;
@@ -50,6 +89,7 @@ u16 search::best_move(
   if (selfplay_mode && time.use_depth_limit){
     alpha = -infinite_score;
     beta = infinite_score;
+    td.clear_root_effort();
 
     score = alpha_beta<root>(
       copy,
@@ -71,6 +111,7 @@ u16 search::best_move(
         td.root_depth > time.depth_limit)
         break;
 
+      td.clear_root_effort();
       int delta = 17;
 
       if (td.root_depth == 1){
@@ -113,6 +154,51 @@ u16 search::best_move(
       td.pv.clear();
       for (int i = 0; i < ss->pv_size; ++i)
         td.pv.push_back(ss->pv[i]);
+
+      if constexpr (main_thread){
+        const u16 iteration_best =
+          td.pv.empty() ? u16() : td.pv[0];
+        if (previous_best_move){
+          if (iteration_best != previous_best_move)
+            last_best_move_depth = td.root_depth;
+          const int stable_depths =
+            td.root_depth - last_best_move_depth;
+          int score_sum = 0;
+          for (int i = 0; i < iteration_score_count; ++i)
+            score_sum += iteration_scores[i];
+          const int average_score =
+            iteration_score_count
+            ? score_sum / iteration_score_count
+            : previous_iteration_score;
+          const bool ordinary_scores =
+            std::abs(score) < min_mate_score &&
+            std::abs(previous_iteration_score) < min_mate_score &&
+            std::abs(average_score) < min_mate_score;
+          const int score_drop = ordinary_scores
+            ? previous_iteration_score - score
+            : 0;
+          const int average_drop = ordinary_scores
+            ? average_score - score
+            : 0;
+          time_scale = chrono::root_time_scale(
+            stable_depths,
+            score_drop,
+            average_drop,
+            td.root_effort_permille(iteration_best));
+        } else{
+          last_best_move_depth = td.root_depth;
+          time_scale = 1000;
+        }
+        previous_best_move = iteration_best;
+        previous_iteration_score = score;
+        iteration_scores[iteration_score_index] = score;
+        iteration_score_index =
+          (iteration_score_index + 1) % SCI(iteration_scores.size());
+        iteration_score_count =
+          std::min(iteration_score_count + 1,
+            SCI(iteration_scores.size()));
+      }
+
       completed_score = score;
       completed_iteration = true;
 
@@ -121,7 +207,7 @@ u16 search::best_move(
 
       ++td.root_depth;
 
-      if (main_thread && time.soft_limit_reached())
+      if (main_thread && time.soft_limit_reached(time_scale))
         break;
     }
   }
@@ -263,6 +349,8 @@ template <search_type st, bool skip_hash_move> int search::alpha_beta(
     const bool is_capture = pos.is_capture(m);
     const u8 from = move::from(m);
     const u8 to = move::to(m);
+    const u64 root_nodes_before =
+      root_node ? td.node_count : 0;
     ss->moved = pos.piece_on(from);
     i32 new_depth = depth - 1;
     if (!root_node && std::abs(best_score) < min_mate_score &&
@@ -358,6 +446,8 @@ template <search_type st, bool skip_hash_move> int search::alpha_beta(
       score = -alpha_beta<node_pv>(pos,-beta,
         -alpha,new_depth,td,ss + 1);
     pos.undo_move();
+    if constexpr (root_node)
+      td.add_root_effort(m,td.node_count - root_nodes_before);
     if (time.stop.load(std::memory_order_relaxed)) return stop_score;
     if (score > best_score){
       best_score = score;

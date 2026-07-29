@@ -17,6 +17,7 @@ BUILD_INFO.json records the currently prepared source tree.
 | 026 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | 3056 Elo; 10000 games; 76.22%; strong pool: 3022 Elo; 10240 games; 49.5% | Pack transposition-table entries into fully guarded 16-byte atomic slots. |
 | 027 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | strong pool: 3081 Elo; 10240 games; 57.08% | Align quantized NNUE inference with the trainer and add export-parity regression checks. |
 | 030 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | - | Add safe soft/hard time management with a low-clock reserve and periodic deadline checks. |
+| 031 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | vs 030: +24.4 Elo; 3072 games; 53.47% | Adapt the soft time limit using root-move effort, best-move stability, and score trend. |
 
 ## Preparing the next build
 
@@ -36,4 +37,3 @@ network identity will be retained.
 
 After compiling and verifying the binaries, copy the repository to the
 suggested numbered snapshot directory printed by the script.
-

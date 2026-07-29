@@ -16,8 +16,15 @@ add_executable(
 target_compile_features(hash_table_probe PRIVATE cxx_std_23)
 target_link_libraries(hash_table_probe PRIVATE Threads::Threads)
 
+add_executable(
+  time_manager_probe
+  time_manager_probe.cpp
+  ../src/chrono.cpp
+)
+target_compile_features(time_manager_probe PRIVATE cxx_std_23)
+
 set(NULLSTAR_TOOL_OUTPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../build/tools")
-foreach(TARGET embed_file hash_table_probe)
+foreach(TARGET embed_file hash_table_probe time_manager_probe)
   set_target_properties(${TARGET} PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${NULLSTAR_TOOL_OUTPUT_DIR}"
   )
@@ -41,3 +48,4 @@ foreach(TARGET embed_file hash_table_probe)
 endforeach()
 
 add_test(NAME hash_table_probe COMMAND hash_table_probe)
+add_test(NAME time_manager_probe COMMAND time_manager_probe)
