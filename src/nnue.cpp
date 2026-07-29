@@ -1,5 +1,7 @@
 #include "nnue.h"
 #include <algorithm>
+#include <cstddef>
+// ReSharper disable once CppUnusedIncludeDirective
 #include <cstring>
 #include <iostream>
 #include "bitboard.h"
@@ -119,7 +121,10 @@ namespace nnue{
     const board& pos){
     alignas(32) i16 expected[2][l1_size];
     refresh_accumulator(pos,expected);
-    return std::equal(&expected[0][0],&expected[0][0] + 2 * l1_size,
+    constexpr std::ptrdiff_t accumulator_elements =
+      2 * static_cast<std::ptrdiff_t>(l1_size);
+    return std::equal(&expected[0][0],
+      &expected[0][0] + accumulator_elements,
       &pos.st->acc[0][0]);
   }
 }

@@ -6,12 +6,13 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include "attack.h"
 #include "eval.h"
 #include "nnue.h"
 
 namespace{
-  std::string piece_to_char = " PNBRQK  pnbrqk";
+  constexpr std::string_view piece_to_char = " PNBRQK  pnbrqk";
 }
 
 namespace zobrist{
@@ -35,7 +36,7 @@ board::board(
   for (const char c : token){
     if (c == ' ') continue;
     if (const auto p = piece_to_char.find(c);
-      p != std::string::npos){
+      p != std::string_view::npos){
       set_piece<false>(static_cast<i32>(p),sq);
       sq += east;
     } else if (isdigit(c)){

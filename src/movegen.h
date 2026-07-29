@@ -1,4 +1,5 @@
 #pragma once
+// ReSharper disable once CppUnusedIncludeDirective
 #include <cstring>
 #include <iostream>
 #include <string>

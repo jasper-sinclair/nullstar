@@ -4,46 +4,55 @@
 #include <functional>
 #include <iostream>
 #include <sstream>
+#include <unordered_map>
 #include "eval.h"
 #include "movegen.h"
 #include "selfplay.h"
 
 namespace uci{
+  namespace{
+    using option_map =
+      std::unordered_map<std::string,uci_option>;
+
+    option_map& options(){
+      static option_map value = {
+        {
+          "Hash",uci_option::spin("Hash",
+            default_hash,
+            1,
+            max_hash_size)},
+        {
+          "Threads",uci_option::spin("Threads",
+            default_threads,
+            1,
+            max_threads)},
+        {
+          "Contempt",uci_option::spin("Contempt",
+            default_contempt,
+            -100,
+            100)},
+      };
+      return value;
+    }
+
+    constexpr const char* option_order[] = {
+      "Hash",
+      "Threads",
+      "Contempt"
+    };
+  }
+
   board pos;
   bool verbose = true;
   int contempt = default_contempt;
   search search_info;
   std::jthread thread;
   std::mutex search_mutex;
-  std::string start_fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-  std::unordered_map<std::string, uci_option> options = {
-    {
-      "Hash",uci_option::spin("Hash",
-        default_hash,
-        1,
-        max_hash_size)},
-    {
-      "Threads",uci_option::spin("Threads",
-        default_threads,
-        1,
-        max_threads)},
-    {
-      "Contempt",uci_option::spin("Contempt",
-        default_contempt,
-        -100,
-        100)},
-  };
-  std::vector<std::string> option_order = {
-    "Hash",
-    "Threads",
-    "Contempt"
-  };
-
   void init(){
     pos = board(start_fen);
-    search_info.set_hash_size(options["Hash"].spin_value);
-    search_info.set_num_threads(options["Threads"].spin_value);
-    contempt = options["Contempt"].spin_value;
+    search_info.set_hash_size(options()["Hash"].spin_value);
+    search_info.set_num_threads(options()["Threads"].spin_value);
+    contempt = options()["Contempt"].spin_value;
     loop();
   }
 
@@ -52,7 +61,7 @@ namespace uci{
     SO << "id author " << engine_author << NL;
 
     for (const auto& name : option_order){
-      const auto& opt = options.at(name);
+      const auto& opt = options().at(name);
 
       SO << "option name " << name << " type ";
 
@@ -76,11 +85,11 @@ namespace uci{
   void apply_option(
     const std::string& name){
     if (name == "Hash"){
-      search_info.hash.set_size(options["Hash"].spin_value);
+      search_info.hash.set_size(options()["Hash"].spin_value);
     } else if (name == "Threads"){
-      search_info.set_num_threads(options["Threads"].spin_value);
+      search_info.set_num_threads(options()["Threads"].spin_value);
     } else if (name == "Contempt"){
-      contempt = options["Contempt"].spin_value;
+      contempt = options()["Contempt"].spin_value;
     }
   }
 
@@ -95,8 +104,9 @@ namespace uci{
         std::getline(ss >> std::ws,value);
     }
 
-    const auto it = options.find(name);
-    if (it == options.end())
+    auto& opts = options();
+    const auto it = opts.find(name);
+    if (it == opts.end())
       return;
 
     if (uci_option& opt = it->second; opt.type == option_type::spin){

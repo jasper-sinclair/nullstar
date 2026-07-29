@@ -1,6 +1,5 @@
 #include "search.h"
 #include <algorithm>
-#include <cassert>
 #include <random>
 #include <sstream>
 #include "eval.h"

@@ -95,7 +95,7 @@ struct move_sort{
 
   board& position; // NOLINT(cppcoreguidelines-avoid-const-or-ref-data-members)
   bool is_in_check;
-  history& hist;
+  history& hist; // NOLINT(cppcoreguidelines-avoid-const-or-ref-data-members)
   int idx;
   int stage;
   move_list moves;

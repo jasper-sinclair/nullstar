@@ -285,7 +285,7 @@ struct board_state{
   u16 move = 0;
   i32 captured = 0;
   u8 ep_sq = 0;
-  alignas(32) i16 acc[2][nnue::l1_size];
+  alignas(32) i16 acc[2][nnue::l1_size]{};
 };
 
 struct board{

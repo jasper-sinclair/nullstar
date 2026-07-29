@@ -2,11 +2,10 @@
 #include <mutex>
 #include <string>
 #include <thread>
-#include <unordered_map>
 #include "search.h"
 
 constexpr auto engine_name = "Nullstar";
-constexpr auto engine_version = "031";
+constexpr auto engine_version = "032";
 constexpr auto engine_author = "Jasper Sinclair";
 
 enum class option_type : uint8_t{
@@ -15,7 +14,7 @@ enum class option_type : uint8_t{
 
 struct uci_option{
   std::string name;
-  option_type type;
+  option_type type = option_type::spin;
   int min = 0;
   int max = 0;
   int spin_value = 0;
@@ -47,18 +46,17 @@ struct uci_option{
 };
 
 namespace uci{
+  inline constexpr char start_fen[] =
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
   constexpr int default_contempt = 1;
   constexpr size_t default_hash = 256;
   constexpr thread_id default_threads = 1;
   extern bool verbose;
   extern board pos;
-  extern std::string start_fen;
   extern int contempt;
   extern search search_info;
   extern std::jthread thread;
   extern std::mutex search_mutex;
-  extern std::unordered_map<std::string, uci_option> options;
-  extern std::vector<std::string> option_order;
   void apply_option(
     const std::string& name);
   u16 to_move(
