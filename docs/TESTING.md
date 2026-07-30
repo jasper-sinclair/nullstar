@@ -150,6 +150,34 @@ games, no truncated games, and no illegal-move dump files. Relative to build
 points. The tested release executable SHA-256 was
 `B7D46D4BD30C560EF12136E78DAD1521F921966DE84A0723890A4186C234E4E9`.
 
+## Nullstar 032 release test
+
+The Nullstar 032 release test completed on 30 July 2026 against an expanded
+17-opponent version of the local strong pool:
+
+```text
+Nullstar 032: 3112 Elo (Ordo error 6.4)
+Ordo anchor:  3020.125
+Games:        10240
+Record:       +5108 =2347 -2785
+Score:        61.34%
+```
+
+The run used 32 MB hash, a 1000 ms base time plus 100 ms increment, 24
+concurrent games, randomized positions from the 31,526-position `book.epd`,
+500-centipawn win adjudication for six moves, and draw adjudication at 120
+moves. The expanded pool added GOOB 1.8.9 to the 16 opponents documented
+above, so its rating should not be treated as a strictly paired comparison
+with the Nullstar 027 release result.
+
+The PGN contains exactly 10,240 Result tags and 10,240 Termination tags.
+Nullstar recorded zero time forfeits and zero illegal moves. Four opponent
+time forfeits were recorded, all by GOOB 1.8.9. The tested
+`nullstar_mingw_avx2_pgo.exe` SHA-256 was
+`FAB84CCD5E9CBEEC49BA1D0C0842644B7C0AB9D178852835564458EB974C70D4`.
+The completed PGN SHA-256 was
+`998FF70304C18CB8A942F373D073222066EC3711A39FADAFC62EAF032BFE780E`.
+
 ## Automated regression checks
 
 The engine's built-in `perft` and deterministic `bench` commands provide move

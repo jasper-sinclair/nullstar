@@ -14,12 +14,13 @@ BBCE, and Cobra engines. Nullstar retains that original chess-engine
 foundation while developing an independent evaluation, search, and
 implementation. OpenAI Codex is used as an engineering and review tool.
 
-The current public release, Nullstar 027, uses a self-contained 768x256
+The current public release, Nullstar 032, uses a self-contained 768x256
 side-to-move NNUE evaluator and Jasper Sinclair's `stm-base` epoch 29 network.
 The network is compiled into the engine, so release executables need no
-companion files. Nullstar 027 also aligns quantized inference with the trainer
-and includes the search and transposition-table corrections developed since
-the initial public release.
+companion files. Nullstar 032 adds bounded soft/hard time management and
+adapts its completed-iteration stopping point using best-move stability,
+score trend, and root-move effort. It also includes the quantized-inference,
+search-correctness, and transposition-table corrections from Nullstar 027.
 
 ## Repository layout
 
@@ -36,7 +37,7 @@ the initial public release.
 - `binaries/`: ignored local output directory for release executables.
 
 Start with the [`documentation index`](docs/README.md), or see the current
-[`release notes`](docs/NULLSTAR_027_RELEASE_NOTES.md) directly.
+[`release notes`](docs/NULLSTAR_032_RELEASE_NOTES.md) directly.
 
 ## Building
 

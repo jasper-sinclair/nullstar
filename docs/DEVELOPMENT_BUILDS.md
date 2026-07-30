@@ -18,6 +18,7 @@ BUILD_INFO.json records the currently prepared source tree.
 | 027 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | strong pool: 3081 Elo; 10240 games; 57.08% | Align quantized NNUE inference with the trainer and add export-parity regression checks. |
 | 030 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | - | Add safe soft/hard time management with a low-clock reserve and periodic deadline checks. |
 | 031 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | - | vs 030: +24.4 Elo; 3072 games; 53.47% | Adapt the soft time limit using root-move effort, best-move stability, and score trend. |
+| 032 | source | stm-base-epoch-29 | 29 | 9711CF740BA0... | 031 | 3112 Elo; error 6.4; 10240 games; 61.34% | Preserve the 031 search while hardening initialization and resolving static-analysis diagnostics. |
 
 ## Preparing the next build
 

@@ -9,11 +9,11 @@ The evaluator is implemented within Nullstar in `src/nnue.cpp` and
 historical implementation. See [`PROVENANCE.md`](PROVENANCE.md) for the full
 lineage note.
 
-## Nullstar 027 release network
+## Current release network
 
-Nullstar 027 embeds the 768x256 `stm-base` epoch 29 network. It was selected
-from the completed 30-epoch side-to-move training run at a validation loss of
-`0.413940`.
+Nullstar 032 embeds the same 768x256 `stm-base` epoch 29 network introduced by
+Nullstar 027. It was selected from the completed 30-epoch side-to-move
+training run at a validation loss of `0.413940`.
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |

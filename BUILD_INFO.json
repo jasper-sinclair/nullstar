@@ -3,12 +3,12 @@
     "build":  "032",
     "uci_name":  "Nullstar 032",
     "reported_uci_version":  "032",
-    "public_release_base":  "003",
+    "public_release_base":  "032",
     "parent_build":  "031",
     "change_type":  "source",
-    "playing_equivalent_to":  null,
+    "playing_equivalent_to":  "031",
     "summary":  "Preserve Nullstar 031 search while hardening initialization and resolving static-analysis diagnostics.",
-    "prepared_at":  "2026-07-30T01:37:49.1812459+02:00",
+    "prepared_at":  "2026-07-30T16:10:49.7706895+02:00",
     "network":  {
                     "id":  "stm-base-epoch-29",
                     "training_run":  "stm-base",
@@ -22,5 +22,25 @@
                              "bytes":  2492329,
                              "sha256":  "E323DC98EE0C33F41C324279CB6D4AE58146BF0BC8DD1AE2D6A3ED57B6DF541C"
                          },
-    "test":  null
+    "test":  {
+                 "type":  "gauntlet",
+                 "opponents":  17,
+                 "time_control":  "1.0+0.1",
+                 "parallel_games":  24,
+                 "ordo_anchor":  3020.125,
+                 "rating":  3112,
+                 "ordo_error":  6.4,
+                 "games":  10240,
+                 "wins":  5108,
+                 "draws":  2347,
+                 "losses":  2785,
+                 "score_percent":  61.34,
+                 "candidate_time_forfeits":  0,
+                 "candidate_illegal_moves":  0,
+                 "opponent_time_forfeits":  4,
+                 "tested_binary_sha256":  "FAB84CCD5E9CBEEC49BA1D0C0842644B7C0AB9D178852835564458EB974C70D4",
+                 "pgn_sha256":  "998FF70304C18CB8A942F373D073222066EC3711A39FADAFC62EAF032BFE780E",
+                 "ordo_report_sha256":  "A518CB6DE81E7044AC6F60988A34C5376F98B86937D44993ED3A83FC136F9067",
+                 "report":  "nullstar_mingw_avx2_pgo 032  3112   10240 (+5108,=2347,-2785),  61.3 %.txt"
+             }
 }

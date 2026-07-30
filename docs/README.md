@@ -13,10 +13,15 @@
 - [Network](NETWORK.md): active model, hashes, configuration, and reproduction
   boundary;
 - [Provenance](PROVENANCE.md): project lineage, authorship, and licensing;
-- [Nullstar 027 release notes](NULLSTAR_027_RELEASE_NOTES.md): current changes,
-  strength test, and release checksums;
-- [Nullstar 027 GitHub description](GITHUB_RELEASE_027.md): concise,
+- [Nullstar 032 release notes](NULLSTAR_032_RELEASE_NOTES.md): current changes,
+  strength test, provenance, and release checksums;
+- [Nullstar 032 build manifest](NULLSTAR_032_BUILD_MANIFEST.md): exact binary
+  matrix, verification results, and test-artifact hashes;
+- [Nullstar 032 GitHub description](GITHUB_RELEASE_032.md): concise,
   paste-ready GitHub release text;
+- [Nullstar 027 release notes](NULLSTAR_027_RELEASE_NOTES.md) and
+  [GitHub description](GITHUB_RELEASE_027.md): archived second public-release
+  documentation;
 - [Nullstar 003 release notes](NULLSTAR_003_RELEASE_NOTES.md) and
   [GitHub description](GITHUB_RELEASE_003.md): archived initial public-release
   documentation.

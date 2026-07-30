@@ -2,7 +2,7 @@
 
 Date: 2026-07-30
 
-Status: source verified; release packaging pending
+Status: verified public-release candidate
 
 ## Provenance
 
@@ -45,23 +45,18 @@ Targeted clang-tidy checks were run with warnings treated as errors:
 - `bugprone-implicit-widening-of-multiplication-result`
 - `cppcoreguidelines-avoid-const-or-ref-data-members`
 
-All passed.
+All passed. ReSharper analysis reported zero remaining warnings.
 
-Compiler and engine checks:
+The complete MSVC and MinGW-w64 release matrix passed:
 
-- MSVC Release x64: pass
-- MinGW native non-PGO: pass with `-Wall -Wextra -Wpedantic`
-- MinGW AVX2 non-PGO: pass with `-Wall -Wextra -Wpedantic`
-- Exact UCI identity: pass
-- Perft 5: `4,865,609`
-- Benchmark 13: `2,917,511` nodes
-- Exact deterministic benchmark parity with Nullstar 031: pass
+- exact UCI identity: `Nullstar 032`;
+- UCI readiness;
+- perft 5: `4,865,609`;
+- deterministic benchmark 10: `801,905` nodes across all profiles;
+- MSVC PGO training and optimized-search signature comparison;
+- hash-table concurrency probe; and
+- adaptive time-manager probe.
 
-Verified development binary hashes:
-
-- MSVC non-PGO:
-  `7BA25FE49A8EE6D95B054C60382532CB65D934EEAB1F7F95FDD7D23755084959`
-- MinGW native non-PGO:
-  `420E8E671015F55AE67DDEB331E393563C9A17D3263FBA6256AD46A4409820E7`
-- MinGW AVX2 non-PGO:
-  `9B616C7EC470CDE8F6FE469B5421EB46FD8F4A19EF7CB79356885B50D3760AA9`
+Final release binary hashes are recorded in
+[`NULLSTAR_032_RELEASE_NOTES.md`](NULLSTAR_032_RELEASE_NOTES.md) and
+[`NULLSTAR_032_BUILD_MANIFEST.md`](NULLSTAR_032_BUILD_MANIFEST.md).
